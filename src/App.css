@@ -1,0 +1,343 @@
+/* Animations */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+  50% {
+    box-shadow: 0 8px 16px rgba(227, 203, 129, 0.3);
+  }
+}
+
+@keyframes imageZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes floatImage {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    text-shadow: 0 0 5px rgba(227, 203, 129, 0.5);
+  }
+  50% {
+    text-shadow: 0 0 15px rgba(227, 203, 129, 0.8);
+  }
+}
+
+@keyframes floatInput {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+#heading{
+  color: #e3cb81;
+  text-align: center;
+  font-size: 2.5rem;
+  margin: 20px 0;
+  animation: fadeInDown 0.8s ease-in-out;
+}
+
+h3 {
+  color: #e8956d;
+  text-align: center;
+  font-size: 1.8rem;
+  animation: fadeInUp 0.8s ease-in-out 0.3s backwards;
+  text-shadow: 0 2px 6px rgba(232, 149, 109, 0.2);
+  transition: all 0.3s ease;
+}
+
+h3:hover {
+  text-shadow: 0 4px 12px rgba(232, 149, 109, 0.4);
+  color: #f0a87a;
+}
+
+.para{
+  width: 60%;
+  margin: 0 auto 20px;
+  text-align: center;
+  font-size: 1rem;
+  color: #d4a574;
+  font-weight: 500;
+  animation: fadeInUp 0.8s ease-in-out 0.2s backwards, glow 3s ease-in-out 1s infinite;
+}
+
+ul{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 0;
+}
+
+li{
+  list-style: none;
+  display: flex;
+  align-items: center;
+  width: 35%;
+  margin: 20px;
+  padding: 15px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  animation: slideInScale 0.6s ease-in-out;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+li:nth-child(odd) {
+  animation: slideInScale 0.6s ease-in-out, slideInFromLeft 0.8s ease-in-out;
+}
+
+li:nth-child(even) {
+  animation: slideInScale 0.6s ease-in-out, slideInFromRight 0.8s ease-in-out;
+}
+
+li:hover{
+  transform: translateY(-10px);
+  box-shadow: 0 12px 24px rgba(227, 203, 129, 0.4);
+  animation: bounce 0.6s ease-in-out infinite;
+}
+
+input{
+  padding: 10px;
+  width: 300px;
+  border: 2px solid #e3cb81;
+  border-radius: 5px;
+  margin: 20px auto;
+  display: block;
+  font-size: 1rem;
+  animation: fadeInUp 0.8s ease-in-out 0.3s backwards, floatInput 2.5s ease-in-out 1s infinite;
+  transition: all 0.3s ease;
+  background-color: #fffef9;
+}
+
+input:focus{
+  outline: none;
+  border-color: #c9a640;
+  box-shadow: 0 0 15px rgba(227, 203, 129, 0.6);
+  transform: scale(1.05);
+  background-color: #fff;
+  animation: none;
+}
+
+#imgArea{
+  width: 100px;
+  height: 100px;
+  margin-right: 20px;
+  flex-shrink: 0;
+  animation: floatImage 3s ease-in-out infinite;
+}
+
+#imgArea img{
+  width: 100%;
+  height: 100%;
+  border-radius: 30px;
+  border: 2px solid #e3cb81;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+li:hover #imgArea img{
+  animation: imageZoom 0.4s ease forwards;
+}
+
+#FoodTitleName{
+  color: #c9a640;
+  font-size: 1.1rem;
+  margin: 10px 0 5px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+li:hover #FoodTitleName {
+  color: #e3a525;
+  text-shadow: 0 2px 8px rgba(227, 203, 129, 0.3);
+}
+
+li p {
+  color: #666;
+  margin: 5px 0;
+  transition: color 0.3s ease;
+}
+
+li:hover p {
+  color: #333;
+}
+
+button{
+  padding: 10px 20px;
+  background-color: #e3cb81;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  font-weight: bold;
+}
+
+button:hover{
+  background-color: #d4b96a;
+  transform: scale(1.1);
+  box-shadow: 0 6px 12px rgba(227, 203, 129, 0.4);
+}
+
+button:active{
+  transform: scale(0.98);
+}
+
+/* Footer Text Styling */
+div p {
+  color: #b8956d;
+  font-weight: 500;
+}
+
+/* Tablet screens (481px to 768px) */
+@media (max-width: 768px) {
+  #heading{
+    font-size: 2rem;
+  }
+
+  .para{
+    width: 80%;
+    font-size: 0.95rem;
+  }
+
+  li{
+    width: 45%;
+    flex-direction: column;
+    text-align: center;
+    margin: 15px;
+  }
+
+  #imgArea{
+    width: 80px;
+    height: 80px;
+    margin-right: 0;
+    margin-bottom: 10px;
+  }
+
+  input{
+    width: 80%;
+    padding: 8px;
+  }
+}
+
+/* Mobile screens (480px and below) */
+@media (max-width: 480px) {
+  #heading{
+    font-size: 1.5rem;
+    margin: 15px 0;
+  }
+
+  .para{
+    width: 90%;
+    font-size: 0.85rem;
+  }
+
+  ul{
+    flex-direction: column;
+    align-items: center;
+  }
+
+  li{
+    width: 90%;
+    flex-direction: column;
+    text-align: center;
+    margin: 10px 0;
+    padding: 10px;
+  }
+
+  #imgArea{
+    width: 70px;
+    height: 70px;
+    margin-right: 0;
+    margin-bottom: 10px;
+  }
+
+  #FoodTitleName{
+    font-size: 0.95rem;
+  }
+
+  input{
+    width: 85%;
+    padding: 8px;
+    font-size: 14px;
+  }
+
+  button{
+    padding: 8px 15px;
+    font-size: 0.8rem;
+  }
+}
